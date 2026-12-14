@@ -49,7 +49,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
   // Upload form state
   const [name, setName] = useState('');
   const [caption, setCaption] = useState('');
-  const [category, setCategory] = useState<JadePiece['category']>('翡翠手鐲');
+  const [category, setCategory] = useState<JadePiece['category']>('平安扣');
   const [availability, setAvailability] =
     useState<JadePiece['availability']>('現貨可賞');
   const [grade, setGrade] = useState('高冰種 · 天然原色');
@@ -428,10 +428,11 @@ export const AdminView: React.FC<AdminViewProps> = ({
                 onChange={(e) => setCategory(e.target.value as JadePiece['category'])}
                 className="w-full px-3.5 py-2.5 text-sm bg-[#F8F8F6] border border-[#E2E4E0] focus:outline-none focus:border-[#0F4C3A]"
               >
-                <option value="翡翠手鐲">翡翠手鐲</option>
-                <option value="項鍊吊墜">項鍊吊墜</option>
-                <option value="戒指耳飾">戒指耳飾</option>
-                <option value="典藏套組">典藏套組</option>
+                <option value="平安扣">平安扣</option>
+                <option value="吊墜">吊墜</option>
+                <option value="手繩">手繩</option>
+                <option value="戒指">戒指</option>
+                <option value="手鐲耳飾">手鐲 · 耳飾</option>
                 <option value="匠心紀實">匠心紀實</option>
               </select>
             </div>

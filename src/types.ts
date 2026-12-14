@@ -9,6 +9,11 @@ export type TabId =
 
 export type JewelryCategory =
   | '全部作品'
+  | '平安扣'
+  | '吊墜'
+  | '手繩'
+  | '戒指'
+  | '手鐲耳飾'
   | '翡翠手鐲'
   | '項鍊吊墜'
   | '戒指耳飾'

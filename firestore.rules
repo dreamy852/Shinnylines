@@ -49,7 +49,10 @@ service cloud.firestore {
         && data.certCode is string && data.certCode.size() >= 1 && data.certCode.size() <= 40
         && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
         && data.caption is string && data.caption.size() >= 1 && data.caption.size() <= 300
-        && data.category in ['翡翠手鐲', '項鍊吊墜', '戒指耳飾', '典藏套組', '匠心紀實']
+        && data.category in [
+          '平安扣', '吊墜', '手繩', '戒指', '手鐲耳飾',
+          '翡翠手鐲', '項鍊吊墜', '戒指耳飾', '典藏套組', '匠心紀實'
+        ]
         && data.grade is string && data.grade.size() >= 1 && data.grade.size() <= 120
         && data.origin is string && data.origin.size() >= 1 && data.origin.size() <= 120
         && data.dimensions is string && data.dimensions.size() >= 1 && data.dimensions.size() <= 160
