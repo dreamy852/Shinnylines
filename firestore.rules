@@ -1,0 +1,173 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isEmailVerified() {
+      return request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && isEmailVerified() && (
+        request.auth.token.email == 'dreamy852@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidGalleryItem(data) {
+      return data.keys().hasAll([
+          'id', 'certCode', 'name', 'caption', 'category', 'grade',
+          'origin', 'dimensions', 'weight', 'metal', 'availability',
+          'imageUrl', 'story', 'authorUid', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'certCode', 'name', 'caption', 'category', 'grade',
+          'origin', 'dimensions', 'weight', 'metal', 'priceHKD',
+          'availability', 'imageUrl', 'story', 'authorUid', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && data.certCode is string && data.certCode.size() >= 1 && data.certCode.size() <= 40
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.caption is string && data.caption.size() >= 1 && data.caption.size() <= 300
+        && data.category in ['翡翠手鐲', '項鍊吊墜', '戒指耳飾', '典藏套組', '匠心紀實']
+        && data.grade is string && data.grade.size() >= 1 && data.grade.size() <= 120
+        && data.origin is string && data.origin.size() >= 1 && data.origin.size() <= 120
+        && data.dimensions is string && data.dimensions.size() >= 1 && data.dimensions.size() <= 160
+        && data.weight is string && data.weight.size() >= 1 && data.weight.size() <= 80
+        && data.metal is string && data.metal.size() >= 1 && data.metal.size() <= 160
+        && (!('priceHKD' in data) || data.priceHKD == null || (data.priceHKD is number && data.priceHKD >= 0 && data.priceHKD <= 100000000))
+        && data.availability in ['現貨可賞', '孤品典藏', '匠心紀實']
+        && data.imageUrl is string && data.imageUrl.size() >= 1 && data.imageUrl.size() <= 500
+        && data.story is string && data.story.size() >= 1 && data.story.size() <= 1200
+        && data.authorUid is string && data.authorUid.size() >= 1 && data.authorUid.size() <= 128
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCollectorComment(data) {
+      return data.keys().hasAll([
+          'id', 'name', 'role', 'city', 'pieceName', 'category',
+          'rating', 'dateLabel', 'headline', 'content', 'authorUid',
+          'verified', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'name', 'role', 'city', 'pieceName', 'category',
+          'rating', 'dateLabel', 'headline', 'content', 'authorUid',
+          'verified', 'createdAt'
+        ])
+        && isValidId(data.id)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 60
+        && data.role is string && data.role.size() >= 1 && data.role.size() <= 80
+        && data.city is string && data.city.size() >= 1 && data.city.size() <= 60
+        && data.pieceName is string && data.pieceName.size() >= 1 && data.pieceName.size() <= 120
+        && data.category in ['手鐲藏家', '吊墜藏家', '戒指耳飾', '私人訂製']
+        && data.rating is number && data.rating >= 1 && data.rating <= 5
+        && data.dateLabel is string && data.dateLabel.size() >= 1 && data.dateLabel.size() <= 40
+        && data.headline is string && data.headline.size() >= 1 && data.headline.size() <= 140
+        && data.content is string && data.content.size() >= 1 && data.content.size() <= 1000
+        && data.authorUid is string && data.authorUid.size() >= 1 && data.authorUid.size() <= 128
+        && data.verified is bool
+        && data.createdAt is timestamp;
+    }
+
+    function isValidAdminMember(data) {
+      return data.keys().hasAll(['uid', 'email', 'grantedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'grantedAt'])
+        && isValidId(data.uid)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && data.grantedAt is timestamp;
+    }
+
+    match /gallery_items/{itemId} {
+      allow get: if isValidId(itemId);
+      allow list: if true;
+      allow create: if isAdmin()
+        && isValidId(itemId)
+        && isValidGalleryItem(incoming())
+        && incoming().id == itemId
+        && incoming().authorUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(itemId)
+        && isValidGalleryItem(incoming())
+        && incoming().id == existing().id
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'certCode', 'name', 'caption', 'category', 'grade',
+          'origin', 'dimensions', 'weight', 'metal', 'priceHKD',
+          'availability', 'imageUrl', 'story', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(itemId);
+    }
+
+    match /collector_comments/{commentId} {
+      allow get: if isValidId(commentId);
+      allow list: if true;
+      allow create: if isSignedIn()
+        && isEmailVerified()
+        && isValidId(commentId)
+        && isValidCollectorComment(incoming())
+        && incoming().id == commentId
+        && incoming().authorUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && (isAdmin() || incoming().verified == false);
+      allow update: if isSignedIn()
+        && isEmailVerified()
+        && isValidId(commentId)
+        && isValidCollectorComment(incoming())
+        && incoming().id == existing().id
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && (
+          isAdmin() ||
+          (
+            existing().authorUid == request.auth.uid
+            && incoming().verified == existing().verified
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'name', 'role', 'city', 'pieceName', 'category',
+              'rating', 'headline', 'content'
+            ])
+          )
+        );
+      allow delete: if isSignedIn()
+        && isEmailVerified()
+        && isValidId(commentId)
+        && (isAdmin() || existing().authorUid == request.auth.uid);
+    }
+
+    match /admins/{adminId} {
+      allow get: if isSignedIn() && isEmailVerified() && isValidId(adminId) && (isAdmin() || request.auth.uid == adminId);
+      allow list: if isAdmin();
+      allow create: if isAdmin()
+        && isValidId(adminId)
+        && isValidAdminMember(incoming())
+        && incoming().uid == adminId
+        && incoming().grantedAt == request.time;
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(adminId);
+    }
+  }
+}

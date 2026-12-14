@@ -1,0 +1,8 @@
+{
+  "name": "shinnylines — 天然緬甸翡翠與高級珠寶典藏",
+  "description": "shinnylines 專注天然緬甸 A 貨翡翠與當代 18K 金高級珠寶設計，提供翡翠典藏畫廊、品牌工藝理念、藏家真實評價、證書查驗與 IG @shinnyline 私人諮詢服務。",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

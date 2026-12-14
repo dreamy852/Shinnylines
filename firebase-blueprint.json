@@ -1,0 +1,228 @@
+{
+  "entities": {
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "Public jewelry and jadeite photography piece uploaded and curated by shinnylines admins.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "certCode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "caption": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "category": {
+          "type": "string",
+          "enum": ["翡翠手鐲", "項鍊吊墜", "戒指耳飾", "典藏套組", "匠心紀實"]
+        },
+        "grade": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "origin": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "dimensions": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "weight": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "metal": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "priceHKD": {
+          "type": "number"
+        },
+        "availability": {
+          "type": "string",
+          "enum": ["現貨可賞", "孤品典藏", "匠心紀實"]
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "story": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1200
+        },
+        "authorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "certCode",
+        "name",
+        "caption",
+        "category",
+        "grade",
+        "origin",
+        "dimensions",
+        "weight",
+        "metal",
+        "availability",
+        "imageUrl",
+        "story",
+        "authorUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CollectorComment": {
+      "title": "CollectorComment",
+      "description": "Verified collector testimonial displayed publicly without PII.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "city": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "pieceName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "enum": ["手鐲藏家", "吊墜藏家", "戒指耳飾", "私人訂製"]
+        },
+        "rating": {
+          "type": "number"
+        },
+        "dateLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "headline": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "authorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "verified": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "role",
+        "city",
+        "pieceName",
+        "category",
+        "rating",
+        "dateLabel",
+        "headline",
+        "content",
+        "authorUid",
+        "verified",
+        "createdAt"
+      ]
+    },
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Authorized shinnylines administrator registry keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "grantedAt"]
+    }
+  },
+  "firestore": {
+    "/gallery_items/{itemId}": {
+      "schema": { "$ref": "#/entities/GalleryItem" },
+      "description": "Publicly readable gallery showcase items curated and uploaded exclusively by verified admins."
+    },
+    "/collector_comments/{commentId}": {
+      "schema": { "$ref": "#/entities/CollectorComment" },
+      "description": "Collector testimonials readable publicly, created by verified signed-in users or admins."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Admin role directory restricted to admins and self-check."
+    }
+  }
+}
