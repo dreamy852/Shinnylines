@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { BRAND_NAME, LOGO_URL } from '../data/jadeCatalog';
 import { TabId } from '../types';
 
 interface HeaderProps {
@@ -9,10 +10,10 @@ interface HeaderProps {
 
 const NAV_ITEMS: { id: TabId; label: string }[] = [
   { id: 'home', label: '精選首頁' },
-  { id: 'gallery', label: '典藏畫廊' },
-  { id: 'rationale', label: '品牌理念' },
-  { id: 'comments', label: '藏家心語' },
-  { id: 'craft', label: '鑑玉工藝' },
+  { id: 'gallery', label: '珠寶畫廊' },
+  { id: 'rationale', label: '品牌物語' },
+  { id: 'comments', label: '心動筆記' },
+  { id: 'craft', label: '尺寸與保養' },
 ];
 
 export const Header: React.FC<HeaderProps> = ({ activeTab, onSelectTab }) => {
@@ -25,21 +26,33 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, onSelectTab }) => {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#F8F8F6]/92 backdrop-blur-md border-b border-[#E2E4E0]">
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Single-element lowercase brand wordmark */}
+    <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-[#E6D4E5]">
+      {/* Iridescent Rose Pink, Lavender & Turquoise Blue trim matching the user's background & logo */}
+      <div className="h-[3px] w-full bg-gradient-to-r from-[#F29AC7] via-[#D8B8F2] to-[#56CBD1]" />
+
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-8">
+        {/* Zone 1: Brand Logo + Wordmark */}
         <button
           type="button"
           onClick={() => handleNavigate('home')}
-          className="font-serif text-2xl font-semibold tracking-wide text-[#111211] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C3A]"
+          className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 cursor-pointer rounded-xl px-1.5 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#187B7F]"
         >
-          shinnylines
+          <span className="p-[1.5px] rounded-full bg-gradient-to-tr from-[#F29AC7] via-[#D8B8F2] to-[#56CBD1]">
+            <img
+              src={LOGO_URL}
+              alt={BRAND_NAME}
+              className="w-9 h-9 object-cover object-top rounded-full bg-[#FDF8FB]"
+            />
+          </span>
+          <span className="font-brand text-2xl tracking-wider text-[#2F2D2A]">
+            {BRAND_NAME}
+          </span>
         </button>
 
         {/* Zone 2: 5 concise single-line text navigation links */}
         <nav
           aria-label="主導覽列"
-          className="hidden md:flex items-center gap-8 text-[13px] font-medium tracking-wide text-[#5A605D]"
+          className="hidden md:flex items-center gap-8 text-[13px] font-normal tracking-wider text-[#6E6670]"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeTab === item.id;
@@ -48,10 +61,10 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, onSelectTab }) => {
                 key={item.id}
                 type="button"
                 onClick={() => handleNavigate(item.id)}
-                className={`py-1.5 whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer border-b-[1.5px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C3A] ${
+                className={`py-1.5 whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer border-b-[1.5px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#187B7F] ${
                   isActive
-                    ? 'text-[#0F4C3A] border-[#0F4C3A] font-semibold'
-                    : 'border-transparent hover:text-[#111211] hover:border-[#111211]/30'
+                    ? 'text-[#187B7F] border-[#187B7F] font-medium'
+                    : 'border-transparent hover:text-[#B55477] hover:border-[#F29AC7]'
                 }`}
               >
                 {item.label}
@@ -65,10 +78,10 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, onSelectTab }) => {
           <button
             type="button"
             onClick={() => handleNavigate('contact')}
-            className={`hidden md:inline-flex items-center justify-center px-5 py-2 text-xs font-medium tracking-wide transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C3A] focus-visible:ring-offset-2 ${
+            className={`hidden md:inline-flex items-center justify-center px-5 py-2 rounded-xl text-xs font-medium tracking-wider transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#187B7F] focus-visible:ring-offset-2 ${
               activeTab === 'contact'
-                ? 'bg-[#0B392B] text-white'
-                : 'bg-[#111211] text-white hover:bg-[#0F4C3A]'
+                ? 'bg-[#136568] text-white'
+                : 'bg-[#187B7F] text-white hover:bg-[#136568]'
             }`}
           >
             聯絡我們
@@ -80,7 +93,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, onSelectTab }) => {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? '關閉導覽選單' : '開啟導覽選單'}
             aria-expanded={mobileMenuOpen}
-            className="md:hidden inline-flex items-center justify-center w-11 h-11 text-[#111211] hover:bg-[#EFEFED] transition-colors cursor-pointer"
+            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl text-[#2F2D2A] hover:bg-[#FCEEF6] transition-colors cursor-pointer"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -89,7 +102,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, onSelectTab }) => {
 
       {/* Mobile collapsible navigation drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-[#E2E4E0] bg-[#F8F8F6] px-5 py-3 space-y-1">
+        <div className="md:hidden border-t border-[#E6D4E5] bg-white/95 backdrop-blur-md px-5 py-3 space-y-1.5">
           {NAV_ITEMS.map((item) => {
             const isActive = activeTab === item.id;
             return (
@@ -97,28 +110,28 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, onSelectTab }) => {
                 key={item.id}
                 type="button"
                 onClick={() => handleNavigate(item.id)}
-                className={`w-full text-left px-3 py-3 text-sm transition-colors cursor-pointer whitespace-nowrap ${
+                className={`w-full text-left px-3.5 py-3 rounded-xl text-sm transition-colors cursor-pointer whitespace-nowrap ${
                   isActive
-                    ? 'bg-[#0F4C3A]/10 text-[#0F4C3A] font-semibold'
-                    : 'text-[#111211] hover:bg-[#EFEFED]'
+                    ? 'bg-gradient-to-r from-[#FCEEF6] via-[#F4EEFC] to-[#E8F7F8] text-[#187B7F] font-medium'
+                    : 'text-[#2F2D2A] hover:bg-[#FCEEF6]/70'
                 }`}
               >
                 {item.label}
               </button>
             );
           })}
-          <div className="pt-2 border-t border-[#E2E4E0] flex gap-2">
+          <div className="pt-2 border-t border-[#E6D4E5] flex gap-2">
             <button
               type="button"
               onClick={() => handleNavigate('contact')}
-              className="flex-1 px-4 py-3 text-sm font-medium text-white bg-[#111211] hover:bg-[#0F4C3A] transition-colors cursor-pointer whitespace-nowrap"
+              className="flex-1 px-4 py-3 rounded-xl text-sm font-medium text-white bg-[#187B7F] hover:bg-[#136568] transition-colors cursor-pointer whitespace-nowrap"
             >
               聯絡我們
             </button>
             <button
               type="button"
               onClick={() => handleNavigate('admin')}
-              className="px-4 py-3 text-sm font-medium text-[#111211] bg-[#EFEFED] transition-colors cursor-pointer whitespace-nowrap"
+              className="px-4 py-3 rounded-xl text-sm font-medium text-[#9E4566] bg-[#FCEEF6] transition-colors cursor-pointer whitespace-nowrap"
             >
               Admin
             </button>

@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Cormorant Garamond", "Noto Serif TC", "Songti TC", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-grace: "LXGW WenKai TC", "PingFang TC", "Noto Sans TC", sans-serif;
   --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
 }
 
@@ -9,12 +10,38 @@
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    letter-spacing: 0.02em;
   }
 
-  h1, h2, h3, .font-display {
-    font-family: var(--font-serif);
+  h1, h2, h3 {
+    font-family: var(--font-grace);
+    font-weight: 400;
+    letter-spacing: 0.04em;
     text-wrap: balance;
   }
+
+  .font-grace {
+    font-family: var(--font-grace);
+    font-weight: 400;
+    letter-spacing: 0.035em;
+  }
+
+  .font-brand {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+}
+
+.bg-pearl-aura {
+  background-color: #fdf8fb;
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(249, 200, 229, 0.55) 0%, transparent 42%),
+    radial-gradient(circle at 88% 18%, rgba(169, 234, 240, 0.52) 0%, transparent 44%),
+    radial-gradient(circle at 75% 78%, rgba(220, 198, 248, 0.45) 0%, transparent 46%),
+    radial-gradient(circle at 18% 82%, rgba(178, 238, 235, 0.42) 0%, transparent 44%),
+    linear-gradient(155deg, #fdf5fa 0%, #fffdf9 42%, #effafd 74%, #f4eefc 100%);
+  background-attachment: fixed;
 }
 
 .tabular-nums {

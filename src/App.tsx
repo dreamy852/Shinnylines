@@ -15,7 +15,14 @@ import { HomeView } from './components/HomeView';
 import { InstagramRedirectModal } from './components/InstagramRedirectModal';
 import { PieceModal } from './components/PieceModal';
 import { RationaleView } from './components/RationaleView';
-import { IG_HANDLE, IG_URL, INITIAL_COMMENTS, JADE_CATALOG } from './data/jadeCatalog';
+import {
+  BRAND_NAME,
+  IG_HANDLE,
+  IG_URL,
+  INITIAL_COMMENTS,
+  JADE_CATALOG,
+  LOGO_URL,
+} from './data/jadeCatalog';
 import { auth } from './firebase';
 import {
   checkIsAdminUser,
@@ -121,7 +128,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F8F6] text-[#111211]">
+    <div className="min-h-screen flex flex-col bg-pearl-aura text-[#2F2D2A]">
       <Header activeTab={activeTab} onSelectTab={setActiveTab} />
 
       <main className="flex-1">
@@ -187,36 +194,46 @@ export default function App() {
         )}
       </main>
 
-      {/* Architectural Footer */}
-      <footer className="border-t border-[#E2E4E0] bg-white">
+      {/* Luminous Pearl Iridescent Footer */}
+      <footer className="border-t border-[#E6D4E5] bg-white/80 backdrop-blur-md">
+        <div className="h-[3px] w-full bg-gradient-to-r from-[#F29AC7] via-[#D8B8F2] to-[#56CBD1]" />
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="space-y-1">
-            <div className="font-serif text-xl font-semibold tracking-wide text-[#111211]">
-              shinnylines
+          <div className="flex items-center gap-3.5">
+            <span className="p-[1.5px] rounded-full bg-gradient-to-tr from-[#F29AC7] via-[#D8B8F2] to-[#56CBD1]">
+              <img
+                src={LOGO_URL}
+                alt={BRAND_NAME}
+                className="w-10 h-10 object-contain bg-[#FDF8FB] p-0.5 rounded-full"
+              />
+            </span>
+            <div className="space-y-0.5">
+              <div className="font-brand text-xl tracking-wide text-[#2F2D2A]">
+                {BRAND_NAME}
+              </div>
+              <p className="text-xs font-light text-[#6E6670]">
+                天然 A 貨翡翠輕珠寶 · 喜歡哪一件都歡迎私訊 IG{' '}
+                <a
+                  href={IG_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#187B7F] font-medium hover:underline"
+                >
+                  {IG_HANDLE}
+                </a>
+              </p>
             </div>
-            <p className="text-xs text-[#5A605D]">
-              天然緬甸帕敢老坑 A 貨翡翠 · 購買及諮詢請聯絡 IG{' '}
-              <a
-                href={IG_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#0F4C3A] font-medium hover:underline"
-              >
-                {IG_HANDLE}
-              </a>
-            </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-5 text-xs text-[#5A605D]">
+          <div className="flex flex-wrap items-center gap-4 text-xs text-[#6E6670]">
             <button
               type="button"
               onClick={() => {
                 setActiveTab('gallery');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="hover:text-[#0F4C3A] transition-colors cursor-pointer"
+              className="px-2 py-1 rounded-lg hover:text-[#187B7F] hover:bg-[#E8F7F8] transition-colors cursor-pointer"
             >
-              典藏畫廊
+              珠寶畫廊
             </button>
             <button
               type="button"
@@ -224,9 +241,9 @@ export default function App() {
                 setActiveTab('rationale');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="hover:text-[#0F4C3A] transition-colors cursor-pointer"
+              className="px-2 py-1 rounded-lg hover:text-[#B55477] hover:bg-[#FCEEF6] transition-colors cursor-pointer"
             >
-              品牌理念
+              品牌物語
             </button>
             <button
               type="button"
@@ -234,9 +251,9 @@ export default function App() {
                 setActiveTab('comments');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="hover:text-[#0F4C3A] transition-colors cursor-pointer"
+              className="px-2 py-1 rounded-lg hover:text-[#187B7F] hover:bg-[#E8F7F8] transition-colors cursor-pointer"
             >
-              藏家心語
+              心動筆記
             </button>
             <button
               type="button"
@@ -244,9 +261,9 @@ export default function App() {
                 setActiveTab('craft');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="hover:text-[#0F4C3A] transition-colors cursor-pointer"
+              className="px-2 py-1 rounded-lg hover:text-[#B55477] hover:bg-[#FCEEF6] transition-colors cursor-pointer"
             >
-              鑑玉工藝
+              尺寸與保養
             </button>
             <button
               type="button"
@@ -254,7 +271,7 @@ export default function App() {
                 setActiveTab('contact');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="hover:text-[#0F4C3A] transition-colors cursor-pointer"
+              className="px-2 py-1 rounded-lg hover:text-[#187B7F] hover:bg-[#E8F7F8] transition-colors cursor-pointer"
             >
               聯絡我們
             </button>
@@ -264,14 +281,14 @@ export default function App() {
                 setActiveTab('admin');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="text-[#111211] font-medium hover:text-[#0F4C3A] transition-colors cursor-pointer"
+              className="px-3 py-1.5 rounded-xl bg-[#FCEEF6] text-[#9E4566] font-medium hover:bg-[#F7DCEB] transition-colors cursor-pointer"
             >
               {isAdmin ? 'Admin Studio' : 'Admin Login'}
             </button>
           </div>
 
-          <div className="text-xs text-[#5A605D] tabular-nums">
-            © {new Date().getFullYear()} shinnylines
+          <div className="text-xs text-[#6E6670] tabular-nums">
+            © {new Date().getFullYear()} {BRAND_NAME}
           </div>
         </div>
       </footer>

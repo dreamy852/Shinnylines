@@ -11,7 +11,7 @@ import {
   Upload,
 } from 'lucide-react';
 import { User, signInWithPopup, signOut } from 'firebase/auth';
-import { JADE_CATALOG } from '../data/jadeCatalog';
+import { BRAND_NAME, IG_HANDLE, JADE_CATALOG, LOGO_URL } from '../data/jadeCatalog';
 import { auth, googleProvider } from '../firebase';
 import {
   createCloudGalleryItem,
@@ -53,7 +53,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
   const [availability, setAvailability] =
     useState<JadePiece['availability']>('現貨可賞');
   const [grade, setGrade] = useState('高冰種 · 天然原色');
-  const [origin, setOrigin] = useState('緬甸帕敢老坑');
+  const [origin, setOrigin] = useState('緬甸天然礦區');
   const [dimensions, setDimensions] = useState('');
   const [weight, setWeight] = useState('');
   const [metal, setMetal] = useState('純天然精拋 / 18K 金鑲嵌');
@@ -126,11 +126,13 @@ export const AdminView: React.FC<AdminViewProps> = ({
         availability,
         grade: grade.trim() || '天然 A 貨翡翠',
         origin: origin.trim() || '緬甸礦區',
-        dimensions: dimensions.trim() || '詳情請洽 IG @shinnyline',
+        dimensions: dimensions.trim() || `詳情請洽 IG ${IG_HANDLE}`,
         weight: weight.trim() || '依實物標示',
         metal: metal.trim() || '天然原礦 / 18K 金',
         priceHKD: parsedPrice,
-        certCode: certCode.trim() || `SL-${new Date().getFullYear()}-${Math.floor(100 + Math.random() * 899)}`,
+        certCode:
+          certCode.trim() ||
+          `SL-${new Date().getFullYear()}-${Math.floor(100 + Math.random() * 899)}`,
         imageUrl: imageUrl.trim(),
         story: story.trim() || caption.trim(),
       });
@@ -228,7 +230,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
 
   if (!authReady) {
     return (
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-20 text-center text-sm text-[#5A605D]">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-20 text-center text-sm text-[#6E6670]">
         正在驗證登入狀態...
       </div>
     );
@@ -238,31 +240,45 @@ export const AdminView: React.FC<AdminViewProps> = ({
   if (!user) {
     return (
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-16">
-        <div className="max-w-md mx-auto bg-white border border-[#E2E4E0] p-8 sm:p-10 space-y-6">
-          <div className="space-y-2">
-            <div className="text-xs font-medium text-[#0F4C3A]">Admin Portal</div>
-            <h1 className="font-serif text-3xl font-semibold text-[#111211]">
-              shinnylines 管理員登入
-            </h1>
-            <p className="text-sm text-[#5A605D] leading-relaxed">
-              登入授權管理員帳號後，即可上傳新翡翠珠寶照片（Pictures）、編輯文字說明（Captions）、調整價格並即時發佈至典藏畫廊。
-            </p>
-          </div>
-
-          {authError && (
-            <div className="p-3 bg-red-50 border border-red-200 text-xs text-red-700">
-              {authError}
+        <div className="max-w-md mx-auto bg-white/85 backdrop-blur-md border border-[#E6D4E5] rounded-2xl overflow-hidden shadow-sm">
+          <div className="h-[3px] w-full bg-gradient-to-r from-[#F29AC7] via-[#D8B8F2] to-[#56CBD1]" />
+          <div className="p-8 sm:p-10 space-y-6">
+            <div className="flex items-center gap-3.5">
+              <div className="p-[1.5px] rounded-xl bg-gradient-to-tr from-[#F29AC7] via-[#D8B8F2] to-[#56CBD1]">
+                <img
+                  src={LOGO_URL}
+                  alt={BRAND_NAME}
+                  className="w-12 h-12 object-contain rounded-[10px] bg-[#FDF8FB] p-1"
+                />
+              </div>
+              <div>
+                <div className="font-brand text-base italic text-[#B55477]">Admin Portal</div>
+                <div className="font-brand text-2xl text-[#2F2D2A]">{BRAND_NAME}</div>
+              </div>
             </div>
-          )}
 
-          <button
-            type="button"
-            onClick={handleLogin}
-            className="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3 text-sm font-medium text-white bg-[#0F4C3A] hover:bg-[#0B392B] transition-colors cursor-pointer"
-          >
-            <LogIn className="w-4 h-4" />
-            <span>使用 Google 帳號登入 (Login)</span>
-          </button>
+            <div className="space-y-2">
+              <h1 className="font-grace text-2xl text-[#2F2D2A]">管理員登入</h1>
+              <p className="text-sm font-light text-[#6E6670] leading-relaxed">
+                登入授權管理員帳號後，即可上傳新翡翠珠寶照片（Pictures）、編輯文字說明（Captions）、調整價格並即時發佈至典藏畫廊。
+              </p>
+            </div>
+
+            {authError && (
+              <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700">
+                {authError}
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={handleLogin}
+              className="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3 min-h-[44px] rounded-xl text-sm font-medium text-white bg-[#187B7F] hover:bg-[#136568] transition-colors cursor-pointer"
+            >
+              <LogIn className="w-4 h-4" />
+              <span>使用 Google 帳號登入 (Login)</span>
+            </button>
+          </div>
         </div>
       </div>
     );
@@ -272,21 +288,19 @@ export const AdminView: React.FC<AdminViewProps> = ({
   if (!isAdmin) {
     return (
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-16">
-        <div className="max-w-lg mx-auto bg-white border border-[#E2E4E0] p-8 space-y-5">
-          <div className="inline-flex items-center gap-2 text-xs font-medium text-amber-800">
+        <div className="max-w-lg mx-auto bg-white/85 backdrop-blur-md border border-[#E6D4E5] rounded-2xl p-8 space-y-5">
+          <div className="inline-flex items-center gap-2 text-xs font-medium text-[#B55477]">
             <ShieldAlert className="w-4 h-4" />
             <span>非管理員帳號</span>
           </div>
-          <h1 className="font-serif text-2xl font-semibold text-[#111211]">
-            此帳號尚無後台管理權限
-          </h1>
-          <p className="text-sm text-[#5A605D] leading-relaxed">
-            目前登入帳號為 <span className="font-medium text-[#111211]">{user.email}</span>。僅限授權管理員可上傳與修改典藏畫廊內容；您仍可使用此帳號於「藏家心語」發表實名鑑賞心得。
+          <h1 className="font-grace text-2xl text-[#2F2D2A]">此帳號尚無後台管理權限</h1>
+          <p className="text-sm font-light text-[#6E6670] leading-relaxed">
+            目前登入帳號為 <span className="font-medium text-[#2F2D2A]">{user.email}</span>。僅限授權管理員可上傳與修改典藏畫廊內容；您仍可使用此帳號於「藏家心語」發表實名鑑賞心得。
           </p>
           <button
             type="button"
             onClick={handleLogout}
-            className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-medium text-[#111211] bg-[#EFEFED] hover:bg-[#E4E4E0] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[42px] rounded-xl text-xs font-medium text-[#9E4566] bg-[#FCEEF6] border border-[#EBC7DC] hover:border-[#B55477] transition-colors cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>登出並切換帳號</span>
@@ -299,28 +313,38 @@ export const AdminView: React.FC<AdminViewProps> = ({
   return (
     <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-12">
       {/* Admin Top Header */}
-      <div className="border-b border-[#E2E4E0] pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="space-y-1">
-          <div className="text-xs font-medium text-[#0F4C3A]">
-            shinnylines Admin Studio · {user.email}
+      <div className="border-b border-[#E6D4E5] pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-3.5">
+          <div className="p-[1.5px] rounded-xl bg-gradient-to-tr from-[#F29AC7] via-[#D8B8F2] to-[#56CBD1]">
+            <img
+              src={LOGO_URL}
+              alt={BRAND_NAME}
+              className="w-12 h-12 object-contain rounded-[10px] bg-[#FDF8FB] p-1"
+            />
           </div>
-          <h1 className="font-serif text-3xl font-semibold text-[#111211]">
-            作品圖片與文案管理後台
-          </h1>
+          <div className="space-y-0.5">
+            <div className="text-xs font-medium text-[#B55477]">
+              <span className="font-brand text-sm mr-1">{BRAND_NAME}</span>
+              Admin Studio · {user.email}
+            </div>
+            <h1 className="font-grace text-2xl sm:text-3xl text-[#2F2D2A]">
+              作品圖片與文案管理後台
+            </h1>
+          </div>
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <button
             type="button"
             onClick={handleSeedSamples}
             disabled={submitting}
-            className="px-4 py-2 text-xs font-medium text-[#111211] bg-[#EFEFED] hover:bg-[#E4E4E0] transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap"
+            className="px-4 py-2.5 min-h-[40px] rounded-xl text-xs font-medium text-[#9E4566] bg-[#FCEEF6] border border-[#EBC7DC] hover:border-[#B55477] transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap"
           >
             匯入預設作品至雲端編輯
           </button>
           <button
             type="button"
             onClick={handleLogout}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-[#5A605D] border border-[#E2E4E0] bg-white hover:text-[#111211] transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[40px] rounded-xl text-xs font-medium text-[#6E6670] border border-[#E6D4E5] bg-white hover:text-[#187B7F] transition-colors cursor-pointer whitespace-nowrap"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>登出</span>
@@ -329,14 +353,14 @@ export const AdminView: React.FC<AdminViewProps> = ({
       </div>
 
       {statusMessage && (
-        <div className="p-4 bg-[#0F4C3A]/8 border border-[#0F4C3A]/25 text-sm text-[#0F4C3A] flex items-center gap-2">
+        <div className="p-4 rounded-xl bg-[#E8F7F8] border border-[#BDE7EA] text-sm text-[#187B7F] flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{statusMessage}</span>
         </div>
       )}
 
       {errorMessage && (
-        <div className="p-4 bg-red-50 border border-red-200 text-sm text-red-700">
+        <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-sm text-red-700">
           {errorMessage}
         </div>
       )}
@@ -345,25 +369,25 @@ export const AdminView: React.FC<AdminViewProps> = ({
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <form
           onSubmit={handlePublish}
-          className="lg:col-span-8 bg-white border border-[#E2E4E0] p-6 sm:p-8 space-y-6"
+          className="lg:col-span-8 bg-white/85 backdrop-blur-md border border-[#E6D4E5] rounded-2xl p-6 sm:p-8 space-y-6"
         >
-          <div className="flex items-center gap-2 text-sm font-semibold text-[#111211]">
-            <Plus className="w-4 h-4 text-[#0F4C3A]" />
-            <span>上載新作品（Pictures & Captions）</span>
+          <div className="flex items-center gap-2 text-sm font-medium text-[#2F2D2A]">
+            <Plus className="w-4 h-4 text-[#187B7F]" />
+            <span>上載新作品（Pictures &amp; Captions）</span>
           </div>
 
           {/* Picture Upload Box */}
           <div className="space-y-3">
-            <label className="block text-xs font-medium text-[#111211]">
+            <label className="block text-xs font-medium text-[#2F2D2A]">
               作品圖片上傳（支援 JPG / PNG / WebP，最大 5MB）*
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
-              <label className="flex flex-col items-center justify-center border border-dashed border-[#C7CBC5] bg-[#F8F8F6] hover:border-[#0F4C3A] p-6 text-center cursor-pointer transition-colors">
-                <Upload className="w-5 h-5 text-[#0F4C3A] mb-2" />
-                <span className="text-xs font-medium text-[#111211]">
+              <label className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#D3B9D6] bg-gradient-to-br from-[#FCEEF6]/60 to-[#E8F7F8]/60 hover:border-[#187B7F] p-6 text-center cursor-pointer transition-colors">
+                <Upload className="w-5 h-5 text-[#187B7F] mb-2" />
+                <span className="text-xs font-medium text-[#2F2D2A]">
                   {uploadingImage ? '正在上傳圖片...' : '點擊選擇本機圖片檔案'}
                 </span>
-                <span className="text-[11px] text-[#5A605D] mt-1">
+                <span className="text-[11px] text-[#6E6670] mt-1">
                   上傳後將自動生成永久連結
                 </span>
                 <input
@@ -376,7 +400,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
               </label>
 
               <div className="space-y-2">
-                <span className="block text-[11px] text-[#5A605D]">
+                <span className="block text-[11px] text-[#6E6670]">
                   或直接貼上圖片網址（URL）：
                 </span>
                 <input
@@ -384,7 +408,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
                   value={imageUrl}
                   onChange={(e) => setImageUrl(e.target.value)}
                   placeholder="/uploads/... 或 https://..."
-                  className="w-full px-3 py-2 text-xs bg-[#F8F8F6] border border-[#E2E4E0] focus:outline-none focus:border-[#0F4C3A]"
+                  className="w-full px-3 py-2.5 rounded-xl text-xs bg-[#FDF8FB] border border-[#E6D4E5] focus:outline-none focus:border-[#187B7F]"
                 />
               </div>
             </div>
@@ -392,7 +416,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium text-[#111211]">
+              <label className="block text-xs font-medium text-[#2F2D2A]">
                 作品名稱（Title）*
               </label>
               <input
@@ -400,13 +424,13 @@ export const AdminView: React.FC<AdminViewProps> = ({
                 maxLength={120}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="例如：老坑玻璃種陽綠蛋面耳環"
-                className="w-full px-3.5 py-2.5 text-sm bg-[#F8F8F6] border border-[#E2E4E0] focus:outline-none focus:border-[#0F4C3A]"
+                placeholder="例如：晴水冰種極簡平安扣"
+                className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#FDF8FB] border border-[#E6D4E5] focus:outline-none focus:border-[#187B7F]"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium text-[#111211]">
+              <label className="block text-xs font-medium text-[#2F2D2A]">
                 圖片說明（Caption）*
               </label>
               <input
@@ -414,46 +438,46 @@ export const AdminView: React.FC<AdminViewProps> = ({
                 maxLength={300}
                 value={caption}
                 onChange={(e) => setCaption(e.target.value)}
-                placeholder="例如：高冰起瑩 · 18K 黃金極簡包鑲"
-                className="w-full px-3.5 py-2.5 text-sm bg-[#F8F8F6] border border-[#E2E4E0] focus:outline-none focus:border-[#0F4C3A]"
+                placeholder="例如：高冰起瑩 · 18K 金極簡鑲嵌"
+                className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#FDF8FB] border border-[#E6D4E5] focus:outline-none focus:border-[#187B7F]"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium text-[#111211]">作品分類</label>
+              <label className="block text-xs font-medium text-[#2F2D2A]">作品分類</label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value as JadePiece['category'])}
-                className="w-full px-3.5 py-2.5 text-sm bg-[#F8F8F6] border border-[#E2E4E0] focus:outline-none focus:border-[#0F4C3A]"
+                className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#FDF8FB] border border-[#E6D4E5] focus:outline-none focus:border-[#187B7F]"
               >
                 <option value="平安扣">平安扣</option>
                 <option value="吊墜">吊墜</option>
                 <option value="手繩">手繩</option>
                 <option value="戒指">戒指</option>
                 <option value="手鐲耳飾">手鐲 · 耳飾</option>
-                <option value="匠心紀實">匠心紀實</option>
+                <option value="匠心紀實">設計手記</option>
               </select>
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium text-[#111211]">典藏狀態</label>
+              <label className="block text-xs font-medium text-[#2F2D2A]">典藏狀態</label>
               <select
                 value={availability}
                 onChange={(e) =>
                   setAvailability(e.target.value as JadePiece['availability'])
                 }
-                className="w-full px-3.5 py-2.5 text-sm bg-[#F8F8F6] border border-[#E2E4E0] focus:outline-none focus:border-[#0F4C3A]"
+                className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#FDF8FB] border border-[#E6D4E5] focus:outline-none focus:border-[#187B7F]"
               >
                 <option value="現貨可賞">現貨可賞</option>
                 <option value="孤品典藏">孤品典藏</option>
-                <option value="匠心紀實">匠心紀實</option>
+                <option value="匠心紀實">設計手記</option>
               </select>
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium text-[#111211]">
+              <label className="block text-xs font-medium text-[#2F2D2A]">
                 參考價格 HKD（選填）
               </label>
               <input
@@ -462,83 +486,83 @@ export const AdminView: React.FC<AdminViewProps> = ({
                 value={priceInput}
                 onChange={(e) => setPriceInput(e.target.value)}
                 placeholder="留空則顯示私訊詢價"
-                className="w-full px-3.5 py-2.5 text-sm bg-[#F8F8F6] border border-[#E2E4E0] tabular-nums focus:outline-none focus:border-[#0F4C3A]"
+                className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#FDF8FB] border border-[#E6D4E5] tabular-nums focus:outline-none focus:border-[#187B7F]"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium text-[#111211]">種水色澤</label>
+              <label className="block text-xs font-medium text-[#2F2D2A]">種水色澤</label>
               <input
                 type="text"
                 maxLength={120}
                 value={grade}
                 onChange={(e) => setGrade(e.target.value)}
-                className="w-full px-3.5 py-2 text-xs bg-[#F8F8F6] border border-[#E2E4E0] focus:outline-none focus:border-[#0F4C3A]"
+                className="w-full px-3.5 py-2 rounded-xl text-xs bg-[#FDF8FB] border border-[#E6D4E5] focus:outline-none focus:border-[#187B7F]"
               />
             </div>
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium text-[#111211]">產地場口</label>
+              <label className="block text-xs font-medium text-[#2F2D2A]">產地場口</label>
               <input
                 type="text"
                 maxLength={120}
                 value={origin}
                 onChange={(e) => setOrigin(e.target.value)}
-                className="w-full px-3.5 py-2 text-xs bg-[#F8F8F6] border border-[#E2E4E0] focus:outline-none focus:border-[#0F4C3A]"
+                className="w-full px-3.5 py-2 rounded-xl text-xs bg-[#FDF8FB] border border-[#E6D4E5] focus:outline-none focus:border-[#187B7F]"
               />
             </div>
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium text-[#111211]">證書編號</label>
+              <label className="block text-xs font-medium text-[#2F2D2A]">證書編號</label>
               <input
                 type="text"
                 maxLength={40}
                 value={certCode}
                 onChange={(e) => setCertCode(e.target.value)}
                 placeholder="例如 SL-2026-501"
-                className="w-full px-3.5 py-2 text-xs bg-[#F8F8F6] border border-[#E2E4E0] tabular-nums focus:outline-none focus:border-[#0F4C3A]"
+                className="w-full px-3.5 py-2 rounded-xl text-xs bg-[#FDF8FB] border border-[#E6D4E5] tabular-nums focus:outline-none focus:border-[#187B7F]"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium text-[#111211]">尺寸規格</label>
+              <label className="block text-xs font-medium text-[#2F2D2A]">尺寸規格</label>
               <input
                 type="text"
                 maxLength={160}
                 value={dimensions}
                 onChange={(e) => setDimensions(e.target.value)}
                 placeholder="例如：圈口 55mm · 條寬 12mm"
-                className="w-full px-3.5 py-2 text-xs bg-[#F8F8F6] border border-[#E2E4E0] focus:outline-none focus:border-[#0F4C3A]"
+                className="w-full px-3.5 py-2 rounded-xl text-xs bg-[#FDF8FB] border border-[#E6D4E5] focus:outline-none focus:border-[#187B7F]"
               />
             </div>
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium text-[#111211]">重量</label>
+              <label className="block text-xs font-medium text-[#2F2D2A]">重量</label>
               <input
                 type="text"
                 maxLength={80}
                 value={weight}
                 onChange={(e) => setWeight(e.target.value)}
-                placeholder="例如：48.20 g"
-                className="w-full px-3.5 py-2 text-xs bg-[#F8F8F6] border border-[#E2E4E0] focus:outline-none focus:border-[#0F4C3A]"
+                placeholder="例如：9.15 g"
+                className="w-full px-3.5 py-2 rounded-xl text-xs bg-[#FDF8FB] border border-[#E6D4E5] focus:outline-none focus:border-[#187B7F]"
               />
             </div>
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium text-[#111211]">鑲嵌材質</label>
+              <label className="block text-xs font-medium text-[#2F2D2A]">鑲嵌材質</label>
               <input
                 type="text"
                 maxLength={160}
                 value={metal}
                 onChange={(e) => setMetal(e.target.value)}
-                className="w-full px-3.5 py-2 text-xs bg-[#F8F8F6] border border-[#E2E4E0] focus:outline-none focus:border-[#0F4C3A]"
+                className="w-full px-3.5 py-2 rounded-xl text-xs bg-[#FDF8FB] border border-[#E6D4E5] focus:outline-none focus:border-[#187B7F]"
               />
             </div>
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-xs font-medium text-[#111211]">
-              作品詳細描述與工藝故事
+            <label className="block text-xs font-medium text-[#2F2D2A]">
+              作品詳細描述與設計故事
             </label>
             <textarea
               rows={3}
@@ -546,23 +570,23 @@ export const AdminView: React.FC<AdminViewProps> = ({
               value={story}
               onChange={(e) => setStory(e.target.value)}
               placeholder="介紹此件翡翠的光澤、種質特色或設計理念..."
-              className="w-full px-3.5 py-2.5 text-sm bg-[#F8F8F6] border border-[#E2E4E0] focus:outline-none focus:border-[#0F4C3A]"
+              className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#FDF8FB] border border-[#E6D4E5] focus:outline-none focus:border-[#187B7F]"
             />
           </div>
 
           <button
             type="submit"
             disabled={submitting || uploadingImage}
-            className="px-6 py-3 text-sm font-medium text-white bg-[#0F4C3A] hover:bg-[#0B392B] transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap"
+            className="px-6 py-3 min-h-[44px] rounded-xl text-xs font-medium text-white bg-[#187B7F] hover:bg-[#136568] transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap"
           >
             {submitting ? '正在發佈...' : '發佈至典藏畫廊'}
           </button>
         </form>
 
         {/* Live Preview Panel */}
-        <div className="lg:col-span-4 bg-white border border-[#E2E4E0] p-6 space-y-4">
-          <div className="text-xs font-medium text-[#5A605D]">即時預覽 · Live Preview</div>
-          <div className="aspect-[4/3] bg-[#EFEFED] overflow-hidden flex items-center justify-center">
+        <div className="lg:col-span-4 bg-white/85 backdrop-blur-md border border-[#E6D4E5] rounded-2xl p-6 space-y-4">
+          <div className="font-brand text-base italic text-[#B55477]">Live Preview</div>
+          <div className="aspect-[4/3] rounded-xl bg-[#F6EBF4] overflow-hidden flex items-center justify-center">
             {imageUrl ? (
               <ResilientImage
                 src={imageUrl}
@@ -570,24 +594,24 @@ export const AdminView: React.FC<AdminViewProps> = ({
                 className="w-full h-full object-cover"
               />
             ) : (
-              <div className="text-center text-xs text-[#5A605D] p-4 space-y-2">
-                <ImagePlus className="w-6 h-6 mx-auto opacity-60" />
+              <div className="text-center text-xs text-[#6E6670] p-4 space-y-2">
+                <ImagePlus className="w-6 h-6 mx-auto opacity-60 text-[#187B7F]" />
                 <div>尚未上傳圖片</div>
               </div>
             )}
           </div>
           <div className="space-y-1">
-            <div className="text-[11px] text-[#5A605D]">
+            <div className="text-[11px] text-[#B55477]">
               {category} · {availability}
             </div>
-            <div className="font-serif text-lg font-semibold text-[#111211]">
+            <div className="font-grace text-lg text-[#2F2D2A]">
               {name || '作品名稱預覽'}
             </div>
-            <p className="text-xs text-[#5A605D]">
+            <p className="text-xs font-light text-[#6E6670]">
               {caption || '圖片說明 Caption 將顯示於此'}
             </p>
             {priceInput && (
-              <div className="pt-2 text-sm font-semibold text-[#0F4C3A] tabular-nums">
+              <div className="pt-2 text-sm font-medium text-[#8E713C] tabular-nums">
                 HK$ {Number(priceInput).toLocaleString()}
               </div>
             )}
@@ -598,13 +622,13 @@ export const AdminView: React.FC<AdminViewProps> = ({
       {/* Cloud Gallery Items Management */}
       <section className="space-y-5">
         <div className="flex items-center justify-between">
-          <h2 className="font-serif text-2xl font-semibold text-[#111211]">
+          <h2 className="font-grace text-2xl text-[#2F2D2A]">
             已上載雲端作品管理（{cloudItems.length}）
           </h2>
         </div>
 
         {cloudItems.length === 0 ? (
-          <div className="bg-white border border-[#E2E4E0] p-8 text-center text-sm text-[#5A605D]">
+          <div className="bg-white/85 backdrop-blur-md border border-[#E6D4E5] rounded-2xl p-8 text-center text-sm font-light text-[#6E6670]">
             雲端目前尚未新增自訂作品。您可使用上方表單上傳新圖片與 Caption，或點擊右上角「匯入預設作品至雲端編輯」。
           </div>
         ) : (
@@ -614,9 +638,9 @@ export const AdminView: React.FC<AdminViewProps> = ({
               return (
                 <div
                   key={item.id}
-                  className="bg-white border border-[#E2E4E0] p-4 flex gap-4 items-start"
+                  className="bg-white/85 backdrop-blur-md border border-[#E6D4E5] rounded-2xl p-4 flex gap-4 items-start"
                 >
-                  <div className="w-24 h-20 bg-[#EFEFED] shrink-0 overflow-hidden">
+                  <div className="w-24 h-20 rounded-xl bg-[#F6EBF4] shrink-0 overflow-hidden">
                     <ResilientImage
                       src={item.image}
                       alt={item.name}
@@ -630,35 +654,35 @@ export const AdminView: React.FC<AdminViewProps> = ({
                           type="text"
                           value={editName}
                           onChange={(e) => setEditName(e.target.value)}
-                          className="w-full px-2.5 py-1.5 text-xs bg-[#F8F8F6] border border-[#E2E4E0]"
+                          className="w-full px-2.5 py-1.5 rounded-xl text-xs bg-[#FDF8FB] border border-[#E6D4E5] focus:outline-none focus:border-[#187B7F]"
                           placeholder="作品名稱"
                         />
                         <input
                           type="text"
                           value={editCaption}
                           onChange={(e) => setEditCaption(e.target.value)}
-                          className="w-full px-2.5 py-1.5 text-xs bg-[#F8F8F6] border border-[#E2E4E0]"
+                          className="w-full px-2.5 py-1.5 rounded-xl text-xs bg-[#FDF8FB] border border-[#E6D4E5] focus:outline-none focus:border-[#187B7F]"
                           placeholder="圖片 Caption"
                         />
                         <input
                           type="number"
                           value={editPrice}
                           onChange={(e) => setEditPrice(e.target.value)}
-                          className="w-full px-2.5 py-1.5 text-xs bg-[#F8F8F6] border border-[#E2E4E0] tabular-nums"
+                          className="w-full px-2.5 py-1.5 rounded-xl text-xs bg-[#FDF8FB] border border-[#E6D4E5] tabular-nums focus:outline-none focus:border-[#187B7F]"
                           placeholder="價格 HKD（可留空）"
                         />
                         <div className="flex items-center gap-2">
                           <button
                             type="button"
                             onClick={() => handleSaveEdit(item.id)}
-                            className="px-3 py-1 text-xs font-medium text-white bg-[#0F4C3A] cursor-pointer"
+                            className="px-3 py-1.5 rounded-xl text-xs font-medium text-white bg-[#187B7F] hover:bg-[#136568] cursor-pointer"
                           >
                             儲存變更
                           </button>
                           <button
                             type="button"
                             onClick={() => setEditingId(null)}
-                            className="px-3 py-1 text-xs text-[#5A605D] bg-[#EFEFED] cursor-pointer"
+                            className="px-3 py-1.5 rounded-xl text-xs text-[#6E6670] bg-[#FCEEF6] cursor-pointer"
                           >
                             取消
                           </button>
@@ -666,17 +690,17 @@ export const AdminView: React.FC<AdminViewProps> = ({
                       </div>
                     ) : (
                       <>
-                        <div className="text-[11px] text-[#5A605D] tabular-nums">
+                        <div className="text-[11px] text-[#B55477] tabular-nums">
                           {item.category} · {item.certCode}
                         </div>
-                        <div className="font-serif text-base font-semibold text-[#111211] truncate">
+                        <div className="font-grace text-base text-[#2F2D2A] truncate">
                           {item.name}
                         </div>
-                        <p className="text-xs text-[#5A605D] line-clamp-2">
+                        <p className="text-xs font-light text-[#6E6670] line-clamp-2">
                           {item.caption}
                         </p>
                         <div className="flex items-center justify-between pt-1">
-                          <span className="text-xs font-semibold text-[#0F4C3A] tabular-nums">
+                          <span className="text-xs font-medium text-[#8E713C] tabular-nums">
                             {item.priceHKD !== null
                               ? `HK$ ${item.priceHKD.toLocaleString()}`
                               : '私訊詢價'}
@@ -685,7 +709,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
                             <button
                               type="button"
                               onClick={() => handleStartEdit(item)}
-                              className="inline-flex items-center gap-1 text-xs text-[#111211] hover:text-[#0F4C3A] cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs text-[#2F2D2A] hover:text-[#187B7F] hover:bg-[#E8F7F8] cursor-pointer"
                             >
                               <Edit3 className="w-3.5 h-3.5" />
                               <span>編輯</span>
@@ -693,7 +717,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
                             <button
                               type="button"
                               onClick={() => handleDeleteItem(item.id)}
-                              className="inline-flex items-center gap-1 text-xs text-red-700 hover:underline cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs text-red-700 hover:bg-red-50 cursor-pointer"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                               <span>刪除</span>
@@ -713,20 +737,20 @@ export const AdminView: React.FC<AdminViewProps> = ({
       {/* Cloud Comments Moderation */}
       {cloudComments.length > 0 && (
         <section className="space-y-4">
-          <h2 className="font-serif text-xl font-semibold text-[#111211]">
+          <h2 className="font-grace text-xl text-[#2F2D2A]">
             雲端藏家心語管理（{cloudComments.length}）
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {cloudComments.map((comment) => (
               <div
                 key={comment.id}
-                className="bg-white border border-[#E2E4E0] p-4 flex items-start justify-between gap-4"
+                className="bg-white/85 backdrop-blur-md border border-[#E6D4E5] rounded-2xl p-4 flex items-start justify-between gap-4"
               >
                 <div className="space-y-1">
-                  <div className="text-xs font-semibold text-[#111211]">
+                  <div className="text-xs font-medium text-[#2F2D2A]">
                     {comment.name} · {comment.pieceName}
                   </div>
-                  <div className="text-xs text-[#5A605D]">{comment.headline}</div>
+                  <div className="text-xs font-light text-[#6E6670]">{comment.headline}</div>
                 </div>
                 <button
                   type="button"
@@ -734,7 +758,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
                     await deleteCloudComment(comment.id);
                     await onRefreshCloud();
                   }}
-                  className="text-xs text-red-700 hover:underline shrink-0 cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg text-xs text-red-700 hover:bg-red-50 shrink-0 cursor-pointer"
                 >
                   移除
                 </button>
